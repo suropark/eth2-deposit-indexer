@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: eth2-deposit-indexer
+contracts:
+  - name: DepositContract
+    handler: src/EventHandlers.ts
+    events:
+      - event: DepositEvent(bytes pubkey, bytes withdrawal_credentials, bytes amount, bytes signature, bytes index)
+        field_selection:
+          transaction_fields:
+            - hash
+networks:
+  - id: 1
+    start_block: 23603524 # use 0 when using hypersync
+    contracts:
+      - name: DepositContract
+        address:
+          - "0x00000000219ab540356cBB839Cbe05303d7705Fa"
+  - id: 560048
+    rpc: "https://0xrpc.io/hoodi" # hypersync does not support hoodi
+    start_block: 1383574
+    contracts:
+      - name: DepositContract
+        address:
+          - "0x00000000219ab540356cBB839Cbe05303d7705Fa"
+unordered_multichain_mode: true
+preload_handlers: true

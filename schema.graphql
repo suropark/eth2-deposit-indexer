@@ -1,0 +1,13 @@
+type DepositContract_DepositEvent {
+  id: ID!
+  chainId: Int! @indexed
+  blockNumber: Int! @indexed
+  logIndex: Int!
+  transactionHash: String! @indexed
+  timestamp: BigInt! @indexed
+  pubkey: String! @indexed
+  withdrawal_credentials: String! @indexed
+  amount: String!
+  signature: String!
+  index: String!
+}
